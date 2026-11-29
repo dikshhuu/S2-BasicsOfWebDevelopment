@@ -9,6 +9,8 @@
     --rose: #c24d52;
 }
 
+/* General styling */
+
 * {
     box-sizing: border-box;
     margin: 0;
@@ -22,13 +24,15 @@ body {
     line-height: 1.6;
 }
 
-header {
-    border-bottom: 1px solid #e5e5e5;
-}
-
 .container {
     width: min(1100px, 90%);
     margin: 0 auto;
+}
+
+/* Header and navigation */
+
+header {
+    border-bottom: 1px solid #e5e5e5;
 }
 
 nav {
@@ -57,11 +61,18 @@ nav ul {
 nav a {
     color: var(--dark);
     text-decoration: none;
+    font-weight: normal;
 }
 
 nav a:hover {
     color: var(--primary);
 }
+
+nav a[aria-current="page"] {
+    font-weight: bold;
+}
+
+/* Hero section */
 
 .hero {
     min-height: 70vh;
@@ -95,6 +106,8 @@ h1 {
     color: #555;
 }
 
+/* Buttons */
+
 .button {
     display: inline-block;
     padding: 0.9rem 1.4rem;
@@ -109,6 +122,8 @@ h1 {
     background-color: var(--rose);
 }
 
+/* Topics section */
+
 .topics {
     padding: 5rem 0;
     background-color: #f7f7f7;
@@ -118,6 +133,8 @@ h1 {
     margin-bottom: 2rem;
     font-size: 2rem;
 }
+
+/* Cards */
 
 .cards {
     display: grid;
@@ -166,42 +183,16 @@ h1 {
     border-top: 4px solid var(--rose);
 }
 
+/* Footer */
+
 footer {
     padding: 2rem 0;
     background-color: var(--dark);
     color: var(--light);
 }
 
-@media (max-width: 700px) {
-    nav {
-        flex-wrap: wrap;
-        padding: 15px 0;
-        gap: 10px;
-    }
-
-    nav ul {
-        display: flex;
-        gap: 1rem;
-        flex-wrap: wrap;
-    }
-
-    .cards {
-        grid-template-columns: 1fr;
-    }
-
-    .hero {
-        min-height: 60vh;
-    }
-}
-    .cards {
-        grid-template-columns: 1fr;
-    }
-
-    .hero {
-        min-height: 60vh;
-    }
-
 /* Gallery image styling */
+
 .card img {
     width: 100%;
     height: auto;
@@ -210,7 +201,8 @@ footer {
     border-radius: 8px;
 }
 
-/* S6: First card - faded background image */
+/* S6: Faded background image */
+
 .card.background-card {
     background-image:
         linear-gradient(
@@ -225,19 +217,10 @@ footer {
     min-height: 250px;
 }
 
-/* S6: Second card - grayscale image */
+/* S6: Grayscale image */
+
 .card .grayscale-image {
     filter: grayscale(100%);
-}
-
-/* Navigation menu */
-
-nav a {
-    font-weight: normal;
-}
-
-nav a[aria-current="page"] {
-    font-weight: bold;
 }
 
 /* Contact form */
@@ -254,7 +237,6 @@ form.card {
     border: 1px solid #e5e5e5;
     border-top: 4px solid var(--primary);
     border-radius: 8px;
-    box-sizing: border-box;
 }
 
 form.card label {
@@ -269,7 +251,6 @@ form.card textarea {
     border: 1px solid #ccc;
     border-radius: 6px;
     font: inherit;
-    box-sizing: border-box;
 }
 
 form.card input[type="radio"] {
@@ -295,14 +276,8 @@ form.card button:hover {
     background-color: var(--rose);
 }
 
-/* Mobile contact form */
-
-@media (max-width: 600px) {
-    form.card {
-        padding: 1rem;
-    }
-}
 /* Valid input fields */
+
 form.card input:not([type="radio"]):user-valid,
 form.card select:user-valid,
 form.card textarea:user-valid {
@@ -310,6 +285,7 @@ form.card textarea:user-valid {
 }
 
 /* Invalid input fields */
+
 form.card input:not([type="radio"]):user-invalid,
 form.card select:user-invalid,
 form.card textarea:user-invalid {
@@ -317,6 +293,7 @@ form.card textarea:user-invalid {
 }
 
 /* Fieldset styling */
+
 form.card fieldset {
     border: 1px solid #ccc;
     border-radius: 6px;
@@ -330,25 +307,26 @@ form.card legend {
 }
 
 /* Radio button labels */
+
 form.card fieldset label {
     display: inline-flex;
     align-items: center;
     margin-right: 20px;
 }
 
-/* Phone instructions */
-#phone-help {
+/* Telephone instructions */
+
+#telephone-help {
     font-size: 0.9rem;
     color: #555;
     margin-top: -5px;
 }
 
-/* =================================
-   S9: Contact Table Styling
-================================= */
+/* S9: Contact table */
 
 table {
     width: 100%;
+    min-width: 750px;
     border-collapse: collapse;
     margin-top: 25px;
     background-color: var(--light);
@@ -365,18 +343,20 @@ table td {
 
 table th {
     background-color: var(--primary);
-    color: white;
+    color: var(--light);
 }
 
 table tr:nth-child(even) {
     background-color: #f7f7f7;
 }
 
+/* S9: Clear table button */
+
 #clear-table {
     margin-top: 20px;
     padding: 12px 20px;
     background-color: var(--dark);
-    color: white;
+    color: var(--light);
     border: none;
     border-radius: 6px;
     cursor: pointer;
@@ -388,8 +368,35 @@ table tr:nth-child(even) {
     background-color: var(--primary);
 }
 
-/* Make table scrollable on small screens */
+/* Responsive design */
 
-.topics .container {
-    overflow-x: auto;
+@media (max-width: 700px) {
+
+    nav {
+        flex-wrap: wrap;
+        padding: 15px 0;
+        gap: 10px;
+    }
+
+    nav ul {
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        min-height: 60vh;
+    }
+}
+
+/* Mobile contact form */
+
+@media (max-width: 600px) {
+
+    form.card {
+        padding: 1rem;
+    }
 }
