@@ -1,12 +1,9 @@
 
 <!--
     Centria Edu - Basics of Web Development
-
     Original author: Ville Heikkiniemi
     Modified by: Dikshya Khanal
-    Last modified: 2026-11-15
-
-    Based on the original course template.
+    Last modified: 2026-11-29
 -->
 
 <!DOCTYPE html>
@@ -15,10 +12,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="author" content="Ville Heikkiniemi">
+    <meta name="author" content="Dikshya Khanal">
 
-    <link rel="icon" href="favicon.ico">
-    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="../favicon.ico">
+    <link rel="stylesheet" href="../style.css">
+
+    <!-- Connect JavaScript -->
+    <script src="script.js" defer></script>
 
     <title>Centria Edu | Contact Us</title>
 </head>
@@ -33,8 +33,7 @@
                 </div>
 
                 <ul>
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="../index.html">Home</a></li>
                     <li><a href="contact.html" aria-current="page">Contact</a></li>
                 </ul>
             </nav>
@@ -57,10 +56,6 @@
                         We would love to hear from you!
                     </p>
 
-                    <a href="#contact" class="button">
-                        Contact Us
-                    </a>
-
                 </div>
             </div>
         </section>
@@ -72,18 +67,14 @@
 
                 <p>
                     Fill in the following details and send us
-                    your message. Fields marked (required)
+                    your message. Fields marked required
                     must be completed.
                 </p>
 
-                <form class="card"
-                    action="https://httpbin.org/post"
-                    method="post">
+                <form class="card" id="entry-form">
 
                     <!-- Name -->
-                    <label for="name">
-                        Name (required, 2–80 characters)
-                    </label>
+                    <label for="name">Name (required)</label>
 
                     <input
                         type="text"
@@ -95,9 +86,7 @@
                         maxlength="80">
 
                     <!-- Email -->
-                    <label for="email">
-                        Email address (required, maximum 120 characters)
-                    </label>
+                    <label for="email">Email address (required)</label>
 
                     <input
                         type="email"
@@ -107,29 +96,24 @@
                         required
                         maxlength="120">
 
-                    <!-- Phone -->
-                    <label for="phone">
-                        Phone number (optional)
-                    </label>
+                    <!-- Telephone -->
+                    <label for="telephone">Telephone (optional)</label>
 
-                    <p id="phone-help">
+                    <p id="telephone-help">
                         Enter 7–15 digits, optionally starting with +.
-                        Spaces and hyphens are not accepted.
                         Example: +358401234567.
                     </p>
 
                     <input
                         type="tel"
-                        id="phone"
-                        name="phone"
+                        id="telephone"
+                        name="telephone"
                         autocomplete="tel"
                         pattern="[+]?[0-9]{7,15}"
-                        aria-describedby="phone-help">
+                        aria-describedby="telephone-help">
 
                     <!-- Subject -->
-                    <label for="subject">
-                        Contact subject (required)
-                    </label>
+                    <label for="subject">Contact subject (required)</label>
 
                     <select id="subject" name="subject" required>
                         <option value="">Choose a subject</option>
@@ -141,15 +125,13 @@
 
                     <!-- Preferred contact method -->
                     <fieldset>
-                        <legend>
-                            Preferred contact method (required)
-                        </legend>
+                        <legend>Preferred contact method (required)</legend>
 
                         <label for="contact-email">
                             <input
                                 type="radio"
                                 id="contact-email"
-                                name="contact_method"
+                                name="contactmethod"
                                 value="email"
                                 required>
                             Email
@@ -159,7 +141,7 @@
                             <input
                                 type="radio"
                                 id="contact-phone"
-                                name="contact_method"
+                                name="contactmethod"
                                 value="phone"
                                 required>
                             Phone
@@ -180,9 +162,35 @@
                         maxlength="1000"></textarea>
 
                     <!-- Submit -->
-                    <button type="submit">Submit</button>
+                    <button type="submit">Add row</button>
 
                 </form>
+
+                <!-- Table -->
+                <h2>Submitted Entries</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col" data-field="name">Name</th>
+                            <th scope="col" data-field="email">Email</th>
+                            <th scope="col" data-field="telephone">Telephone</th>
+                            <th scope="col" data-field="subject">Subject</th>
+                            <th scope="col" data-field="contactmethod">
+                                Preferred contact method
+                            </th>
+                            <th scope="col" data-field="message">Message</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="table-rows">
+                    </tbody>
+                </table>
+
+                <!-- Clear table -->
+                <button type="button" id="clear-table">
+                    Clear Table
+                </button>
 
             </div>
         </section>
