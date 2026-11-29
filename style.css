@@ -254,7 +254,6 @@ footer p {
 
 /* Tablet layout */
 @media (max-width: 900px) {
-
     .site-header {
         padding: 18px 5%;
     }
@@ -277,7 +276,6 @@ footer p {
 
 /* Mobile layout */
 @media (max-width: 600px) {
-
     .site-header {
         flex-direction: column;
         align-items: flex-start;
@@ -358,7 +356,6 @@ footer p {
 
 /* Small mobile screens */
 @media (max-width: 360px) {
-
     .hero h1 {
         font-size: 35px;
     }
@@ -372,29 +369,18 @@ footer p {
     }
 }
 
-/* Respect reduced motion preferences */
-@media (prefers-reduced-motion: reduce) {
-
-    *,
-    *::before,
-    *::after {
-        scroll-behavior: auto !important;
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
-    }
-}
-
 /* =====================================
-   CONTACT PAGE - S9 STYLES
+   S9 CONTACT PAGE STYLES
 ===================================== */
 
+/* Main container */
 .container {
     width: 86%;
     max-width: 1200px;
     margin: 0 auto;
 }
 
-/* Header */
+/* Contact page header */
 header {
     background: #ffffff;
     border-bottom: 1px solid #f0e5e9;
@@ -413,6 +399,7 @@ header nav {
 
 header nav ul {
     display: flex;
+    flex-wrap: wrap;
     gap: 25px;
     margin: 0;
     padding: 0;
@@ -423,17 +410,7 @@ header nav a {
     text-decoration: none;
 }
 
-/* Logo */
-.logo {
-    font-size: 29px;
-    font-weight: 800;
-}
-
-.logo span {
-    color: #e90046;
-}
-
-/* Hero */
+/* Contact page hero */
 .hero {
     padding: 75px 0;
     background: linear-gradient(135deg, #fff1f5, #fff9fb);
@@ -481,9 +458,9 @@ header nav a {
 
 /* Contact form */
 #entry-form {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
     padding: 30px;
     border: 1px solid #eee3e8;
     border-radius: 14px;
@@ -493,7 +470,7 @@ header nav a {
 
 #entry-form > label {
     font-weight: 600;
-    align-self: end;
+    margin-top: 8px;
 }
 
 #entry-form > input,
@@ -507,14 +484,12 @@ header nav a {
 }
 
 #telephone-help {
-    grid-column: 1 / -1;
     margin: 0;
     color: #71666d;
     font-size: 14px;
 }
 
 #entry-form fieldset {
-    grid-column: 1 / -1;
     padding: 15px;
     border: 1px solid #d8cbd1;
     border-radius: 6px;
@@ -525,7 +500,6 @@ header nav a {
 }
 
 #entry-form textarea {
-    grid-column: 1 / -1;
     resize: vertical;
 }
 
@@ -581,20 +555,22 @@ header nav a {
     }
 
     #entry-form {
-        grid-template-columns: 1fr;
         padding: 20px;
-    }
-
-    #entry-form > input,
-    #entry-form > select,
-    #entry-form > textarea,
-    #entry-form fieldset,
-    #telephone-help {
-        grid-column: 1;
     }
 
     .topics table {
         display: block;
         overflow-x: auto;
+    }
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
     }
 }
