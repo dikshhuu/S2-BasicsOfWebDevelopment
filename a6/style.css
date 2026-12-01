@@ -932,6 +932,91 @@ footer {
     }
 }
 
+/* ==================================
+   A6 - SAVED REGISTRATION TABLE
+================================== */
+
+.saved-data {
+    margin-top: 70px;
+    width: 100%;
+}
+
+.saved-data .register-heading {
+    margin-bottom: 25px;
+}
+
+.saved-data .register-heading h2 {
+    font-size: 2rem;
+    color: var(--dark-brown);
+    font-weight: normal;
+    margin-bottom: 10px;
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    background-color: var(--white);
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: 0 10px 30px rgba(73, 54, 41, 0.08);
+}
+
+.table-container table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: Arial, sans-serif;
+    font-size: 0.85rem;
+    text-align: left;
+}
+
+.table-container th {
+    background-color: var(--beige);
+    color: var(--dark-brown);
+    padding: 14px 12px;
+    white-space: nowrap;
+}
+
+.table-container td {
+    padding: 14px 12px;
+    border-bottom: 1px solid var(--beige);
+    color: var(--text);
+    overflow-wrap: anywhere;
+}
+
+.table-container tr:last-child td {
+    border-bottom: none;
+}
+
+.clear-button {
+    margin-top: 25px;
+    background-color: var(--terracotta);
+}
+
+.clear-button:hover {
+    background-color: var(--dark-brown);
+}
+
+@media (max-width: 700px) {
+
+    .saved-data {
+        margin-top: 50px;
+    }
+
+    .table-container {
+        padding: 8px;
+    }
+
+    .table-container table {
+        font-size: 0.75rem;
+    }
+
+    .table-container th,
+    .table-container td {
+        padding: 10px 8px;
+    }
+
+}
+
 
     nav a:not(.logo) {
         font-size: 0.7rem;
