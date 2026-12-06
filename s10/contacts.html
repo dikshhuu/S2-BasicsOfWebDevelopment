@@ -1,0 +1,118 @@
+
+<!--
+    Centria Edu - Basics of Web Development
+    Modified by: Dikshya Khanal
+    Last modified: 2026-12-06
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Dikshya Khanal">
+
+    <link rel="icon" href="../favicon.ico">
+    <link rel="stylesheet" href="../style.css">
+
+    <script src="script.js" defer></script>
+
+    <title>Centria Edu | Submissions</title>
+</head>
+
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    centria <span>edu</span>
+                </div>
+
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="contacts.html" aria-current="page">Submissions</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+
+                    <span class="label">Submission History</span>
+
+                    <h1>Submitted Entries</h1>
+
+                    <p>
+                        Here you can see all the messages
+                        submitted through our contact form.
+                    </p>
+
+                </div>
+            </div>
+        </section>
+
+        <section class="topics">
+            <div class="container">
+
+                <h2>Contact Submissions</h2>
+
+                <p>
+                    The table below displays the saved contact messages.
+                </p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col" data-field="name">Name</th>
+                            <th scope="col" data-field="email">Email</th>
+                            <th scope="col" data-field="telephone">Telephone</th>
+                            <th scope="col" data-field="subject">Subject</th>
+                            <th scope="col" data-field="contactmethod">
+                                Preferred contact method
+                            </th>
+                            <th scope="col" data-field="message">Message</th>
+                            <th scope="col" data-field="source">Source</th>
+                            <th scope="col" data-field="submittedAt">
+                                Submitted at (UTC)
+                            </th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="table-rows">
+                    </tbody>
+                </table>
+
+                <p id="table-status" role="status"></p>
+
+                <button type="button" id="clear-table">
+                    Clear Table
+                </button>
+
+                <p style="margin-top: 25px;">
+                    <a href="contact.html" class="button">
+                        Back to Contact Form
+                    </a>
+                </p>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Centria Edu</p>
+            <p>Modified by: Dikshya Khanal</p>
+        </div>
+    </footer>
+
+</body>
+</html>
