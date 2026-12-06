@@ -1,0 +1,22 @@
+
+/* S10: Form and table status messages */
+
+#form-status {
+    max-width: 650px;
+    margin: 15px auto;
+    color: #24733c;
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+#table-status {
+    margin-top: 15px;
+    font-weight: bold;
+    color: var(--green);
+}
+
+/* S10: Submission table */
+
+.topics table {
+    min-width: 1000px;
+}
