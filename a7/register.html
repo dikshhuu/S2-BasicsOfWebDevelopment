@@ -1,0 +1,266 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!--
+        A6 - JavaScript Registration Form
+        Author: Dikshya Khanal
+    -->
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="author" content="Dikshya Khanal">
+    <meta name="description" content="Register to join Dikshya's personal portfolio community.">
+
+    <title>Dikshya | Register</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="favicon.ico">
+
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <nav class="container">
+
+            <a href="index.html" class="logo">
+                Dikshya<span>.</span>
+            </a>
+
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="register.html" class="active">Register</a></li>
+            </ul>
+
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="register-section">
+
+            <div class="register-container">
+
+                <!-- Registration Introduction -->
+                <div class="register-heading">
+
+                    <span class="label">
+                        BECOME PART OF MY COMMUNITY
+                    </span>
+
+                    <h1>
+                        Join my little <span>corner.</span>
+                    </h1>
+
+                    <p>
+                        Create an account and share your interests.
+                        Whether you love photography, music or cooking,
+                        you are welcome here!
+                    </p>
+
+                </div>
+
+                <!-- Registration Form -->
+                <form id="entry-form" class="register-form">
+
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            placeholder="Enter your full name"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email address"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="username">Username</label>
+
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            placeholder="Choose a username"
+                            minlength="3"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Create a password"
+                            minlength="8"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="user-type">I am a...</label>
+
+                        <select
+                            id="user-type"
+                            name="user_type"
+                            required
+                        >
+
+                            <option value="" disabled selected>
+                                Choose your interest
+                            </option>
+
+                            <option value="Photography enthusiast">
+                                Photography enthusiast
+                            </option>
+
+                            <option value="Music lover">
+                                Music lover
+                            </option>
+
+                            <option value="Cooking enthusiast">
+                                Cooking enthusiast
+                            </option>
+
+                            <option value="General visitor">
+                                General visitor
+                            </option>
+
+                        </select>
+                    </div>
+
+                    <div class="terms-group">
+
+                        <input
+                            type="checkbox"
+                            id="terms"
+                            name="terms"
+                            value="accepted"
+                            required
+                        >
+
+                        <label for="terms">
+                            I accept the Terms of Use.
+                        </label>
+
+                    </div>
+
+                    <p class="terms-note">
+                        By registering, you agree to use this website
+                        respectfully and responsibly.
+                    </p>
+
+                    <button type="submit" class="register-button">
+                        Save details
+                    </button>
+
+                </form>
+
+                <!-- Saved Registration Details -->
+                <section class="saved-data">
+
+                    <div class="register-heading">
+
+                        <h2>Saved registrations</h2>
+
+                        <p>
+                            Your submitted registration details
+                            will appear in the table below.
+                        </p>
+
+                    </div>
+
+                    <div class="table-container">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th scope="col" data-field="name">Name</th>
+                                    <th scope="col" data-field="email">Email Address</th>
+                                    <th scope="col" data-field="username">Username</th>
+                                    <th scope="col" data-field="password">Password</th>
+                                    <th scope="col" data-field="user_type">User Type</th>
+                                    <th scope="col" data-field="terms">Terms of Use</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="table-rows">
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        id="clear-table"
+                        class="register-button clear-button"
+                    >
+                        Clear saved data
+                    </button>
+
+                </section>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+
+        <div class="container footer-content">
+
+            <a href="index.html" class="logo footer-logo">
+                Dikshya<span>.</span>
+            </a>
+
+            <p>Made with care by Dikshya Khanal</p>
+
+            <p class="copyright">
+                © 2026 Dikshya. All rights reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+    <!-- Reload after the provided script clears Local Storage -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const clearButton = document.querySelector("#clear-table");
+
+            clearButton.addEventListener("click", function () {
+                window.location.reload();
+            });
+
+        });
+    </script>
+
+</body>
+</html>
