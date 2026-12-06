@@ -243,7 +243,7 @@ form.card label {
     font-weight: 600;
 }
 
-form.card input:not([type="radio"]):not([type="hidden"]),
+form.card input:not([type="radio"]),
 form.card select,
 form.card textarea {
     width: 100%;
@@ -286,7 +286,7 @@ form.card button:hover {
 
 /* Valid input fields */
 
-form.card input:not([type="radio"]):not([type="hidden"]):user-valid,
+form.card input:not([type="radio"]):user-valid,
 form.card select:user-valid,
 form.card textarea:user-valid {
     border: 2px solid #24733c;
@@ -294,7 +294,7 @@ form.card textarea:user-valid {
 
 /* Invalid input fields */
 
-form.card input:not([type="radio"]):not([type="hidden"]):user-invalid,
+form.card input:not([type="radio"]):user-invalid,
 form.card select:user-invalid,
 form.card textarea:user-invalid {
     border: 2px dashed #b00020;
@@ -330,7 +330,9 @@ form.card fieldset label {
     margin-top: -5px;
 }
 
-/* S9: Contact table styling */
+/* =================================
+   S9: Contact Table Styling
+================================= */
 
 .topics .container {
     min-width: 0;
@@ -379,28 +381,6 @@ form.card fieldset label {
     background-color: var(--primary);
 }
 
-/* S10: Form and table status messages */
-
-#form-status {
-    max-width: 650px;
-    margin: 15px auto;
-    color: #24733c;
-    font-weight: bold;
-    font-size: 1.1rem;
-}
-
-#table-status {
-    margin-top: 15px;
-    font-weight: bold;
-    color: var(--green);
-}
-
-/* S10: Submission table */
-
-.topics table {
-    min-width: 1000px;
-}
-
 /* Responsive design */
 
 @media (max-width: 700px) {
@@ -423,6 +403,10 @@ form.card fieldset label {
 
     .hero {
         min-height: 60vh;
+    }
+
+    .topics table {
+        min-width: 750px;
     }
 
     .topics .container {
