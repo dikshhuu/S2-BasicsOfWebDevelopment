@@ -3,11 +3,7 @@
 <html lang="en">
 
 <head>
-    <!--
-        A6 - JavaScript Registration Form
-        Author: Dikshya Khanal
-    -->
-
+    <!-- A7 - JavaScript Registration Form -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -37,6 +33,7 @@
                 <li><a href="index.html#about">About</a></li>
                 <li><a href="gallery.html">Gallery</a></li>
                 <li><a href="register.html" class="active">Register</a></li>
+                <li><a href="registered.html">Registrations</a></li>
             </ul>
 
         </nav>
@@ -69,6 +66,13 @@
 
                 <!-- Registration Form -->
                 <form id="entry-form" class="register-form">
+
+                    <!-- Hidden source field -->
+                    <input
+                        type="hidden"
+                        name="source"
+                        value="a7-registration"
+                    >
 
                     <div class="form-group">
                         <label for="name">Full Name</label>
@@ -176,53 +180,10 @@
                         Save details
                     </button>
 
+                    <!-- Form feedback -->
+                    <p id="form-status" role="status"></p>
+
                 </form>
-
-                <!-- Saved Registration Details -->
-                <section class="saved-data">
-
-                    <div class="register-heading">
-
-                        <h2>Saved registrations</h2>
-
-                        <p>
-                            Your submitted registration details
-                            will appear in the table below.
-                        </p>
-
-                    </div>
-
-                    <div class="table-container">
-
-                        <table>
-
-                            <thead>
-                                <tr>
-                                    <th scope="col" data-field="name">Name</th>
-                                    <th scope="col" data-field="email">Email Address</th>
-                                    <th scope="col" data-field="username">Username</th>
-                                    <th scope="col" data-field="password">Password</th>
-                                    <th scope="col" data-field="user_type">User Type</th>
-                                    <th scope="col" data-field="terms">Terms of Use</th>
-                                </tr>
-                            </thead>
-
-                            <tbody id="table-rows">
-                            </tbody>
-
-                        </table>
-
-                    </div>
-
-                    <button
-                        type="button"
-                        id="clear-table"
-                        class="register-button clear-button"
-                    >
-                        Clear saved data
-                    </button>
-
-                </section>
 
             </div>
 
@@ -248,19 +209,6 @@
         </div>
 
     </footer>
-
-    <!-- Reload after the provided script clears Local Storage -->
-    <script>
-        document.addEventListener("DOMContentLoaded", function () {
-
-            const clearButton = document.querySelector("#clear-table");
-
-            clearButton.addEventListener("click", function () {
-                window.location.reload();
-            });
-
-        });
-    </script>
 
 </body>
 </html>
