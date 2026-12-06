@@ -3,7 +3,7 @@
     Centria Edu - Basics of Web Development
     Original author: Ville Heikkiniemi
     Modified by: Dikshya Khanal
-    Last modified: 2026-12-06
+    Last modified: 2026-11-29
 -->
 
 <!DOCTYPE html>
@@ -17,6 +17,7 @@
     <link rel="icon" href="../favicon.ico">
     <link rel="stylesheet" href="../style.css">
 
+    <!-- Connect JavaScript -->
     <script src="script.js" defer></script>
 
     <title>Centria Edu | Contact Us</title>
@@ -31,12 +32,11 @@
                     centria <span>edu</span>
                 </div>
 
-                <ul>
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="gallery.html">Gallery</a></li>
-                    <li><a href="contact.html" aria-current="page">Contact</a></li>
-                    <li><a href="contacts.html">Submissions</a></li>
-                </ul>
+               <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="contact.html" aria-current="page">Contact</a></li>
+</ul>
             </nav>
         </div>
     </header>
@@ -73,11 +73,6 @@
                 </p>
 
                 <form class="card" id="entry-form">
-
-                    <!-- Hidden source field -->
-                    <input type="hidden"
-                           name="source"
-                           value="s10-contact-form">
 
                     <!-- Name -->
                     <label for="name">Name (required)</label>
@@ -168,18 +163,35 @@
                         maxlength="1000"></textarea>
 
                     <!-- Submit -->
-                    <button type="submit">Send message</button>
+                    <button type="submit">Add row</button>
 
                 </form>
 
-                <!-- Thank-you message -->
-                <p id="form-status" role="status"></p>
+                <!-- Table -->
+                <h2>Submitted Entries</h2>
 
-                <p>
-                    <a href="contacts.html" class="button">
-                        View Submissions
-                    </a>
-                </p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col" data-field="name">Name</th>
+                            <th scope="col" data-field="email">Email</th>
+                            <th scope="col" data-field="telephone">Telephone</th>
+                            <th scope="col" data-field="subject">Subject</th>
+                            <th scope="col" data-field="contactmethod">
+                                Preferred contact method
+                            </th>
+                            <th scope="col" data-field="message">Message</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="table-rows">
+                    </tbody>
+                </table>
+
+                <!-- Clear table -->
+                <button type="button" id="clear-table">
+                    Clear Table
+                </button>
 
             </div>
         </section>
