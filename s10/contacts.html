@@ -1,6 +1,7 @@
 
 <!--
     Centria Edu - Basics of Web Development
+    Original author: Ville Heikkiniemi
     Modified by: Dikshya Khanal
     Last modified: 2026-12-06
 -->
@@ -18,7 +19,7 @@
 
     <script src="script.js" defer></script>
 
-    <title>Centria Edu | Submissions</title>
+    <title>Centria Edu | Submission History</title>
 </head>
 
 <body>
@@ -46,14 +47,18 @@
             <div class="container">
                 <div class="hero-content">
 
-                    <span class="label">Submission History</span>
+                    <span class="label">Contact Messages</span>
 
-                    <h1>Submitted Entries</h1>
+                    <h1>Submission History</h1>
 
                     <p>
                         Here you can see all the messages
                         submitted through our contact form.
                     </p>
+
+                    <a href="contact.html" class="button">
+                        Send a New Message
+                    </a>
 
                 </div>
             </div>
@@ -62,43 +67,64 @@
         <section class="topics">
             <div class="container">
 
-                <h2>Contact Submissions</h2>
+                <h2>Submitted Entries</h2>
 
                 <p>
-                    The table below displays the saved contact messages.
+                    Below is the history of submitted contact
+                    messages, including their source and
+                    submission date.
                 </p>
 
-                <table>
-                    <thead>
-                        <tr>
-                            <th scope="col" data-field="name">Name</th>
-                            <th scope="col" data-field="email">Email</th>
-                            <th scope="col" data-field="telephone">Telephone</th>
-                            <th scope="col" data-field="subject">Subject</th>
-                            <th scope="col" data-field="contactmethod">
-                                Preferred contact method
-                            </th>
-                            <th scope="col" data-field="message">Message</th>
-                            <th scope="col" data-field="source">Source</th>
-                            <th scope="col" data-field="submittedAt">
-                                Submitted at (UTC)
-                            </th>
-                        </tr>
-                    </thead>
+                <p id="table-status" role="status" aria-live="polite"></p>
 
-                    <tbody id="table-rows">
-                    </tbody>
-                </table>
+                <div class="card table-container">
 
-                <p id="table-status" role="status"></p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col" data-field="name">Name</th>
+
+                                <th scope="col" data-field="email">Email</th>
+
+                                <th scope="col" data-field="telephone">
+                                    Telephone
+                                </th>
+
+                                <th scope="col" data-field="subject">
+                                    Subject
+                                </th>
+
+                                <th scope="col" data-field="contactmethod">
+                                    Preferred contact method
+                                </th>
+
+                                <th scope="col" data-field="message">
+                                    Message
+                                </th>
+
+                                <th scope="col" data-field="source">
+                                    Source
+                                </th>
+
+                                <th scope="col" data-field="submittedAt">
+                                    Submitted at (UTC)
+                                </th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="table-rows">
+                        </tbody>
+                    </table>
+
+                </div>
 
                 <button type="button" id="clear-table">
                     Clear Table
                 </button>
 
-                <p style="margin-top: 25px;">
-                    <a href="contact.html" class="button">
-                        Back to Contact Form
+                <p>
+                    <a href="contact.html">
+                        ← Back to Contact Form
                     </a>
                 </p>
 
@@ -115,4 +141,5 @@
     </footer>
 
 </body>
+
 </html>
