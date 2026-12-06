@@ -1,0 +1,197 @@
+
+<!--
+    Centria Edu - Basics of Web Development
+    Original author: Ville Heikkiniemi
+    Modified by: Dikshya Khanal
+    Last modified: 2026-12-06
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Dikshya Khanal">
+
+    <link rel="icon" href="../favicon.ico">
+    <link rel="stylesheet" href="../style.css">
+
+    <script src="script.js" defer></script>
+
+    <title>Centria Edu | Contact Us</title>
+</head>
+
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    centria <span>edu</span>
+                </div>
+
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="contact.html" aria-current="page">Contact</a></li>
+                    <li><a href="contacts.html">Submissions</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+
+                    <span class="label">Get in Touch</span>
+
+                    <h1>Contact Us</h1>
+
+                    <p>
+                        Have a question or feedback?
+                        Please complete the form below.
+                        We would love to hear from you!
+                    </p>
+
+                </div>
+            </div>
+        </section>
+
+        <section class="topics" id="contact">
+            <div class="container">
+
+                <h2>Contact us</h2>
+
+                <p>
+                    Fill in the following details and send us
+                    your message. Fields marked required
+                    must be completed.
+                </p>
+
+                <form class="card" id="entry-form">
+
+                    <!-- Hidden source field -->
+                    <input type="hidden"
+                           name="source"
+                           value="s10-contact-form">
+
+                    <!-- Name -->
+                    <label for="name">Name (required)</label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        autocomplete="name"
+                        required
+                        minlength="2"
+                        maxlength="80">
+
+                    <!-- Email -->
+                    <label for="email">Email address (required)</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        autocomplete="email"
+                        required
+                        maxlength="120">
+
+                    <!-- Telephone -->
+                    <label for="telephone">Telephone (optional)</label>
+
+                    <p id="telephone-help">
+                        Enter 7–15 digits, optionally starting with +.
+                        Example: +358401234567.
+                    </p>
+
+                    <input
+                        type="tel"
+                        id="telephone"
+                        name="telephone"
+                        autocomplete="tel"
+                        pattern="[+]?[0-9]{7,15}"
+                        aria-describedby="telephone-help">
+
+                    <!-- Subject -->
+                    <label for="subject">Contact subject (required)</label>
+
+                    <select id="subject" name="subject" required>
+                        <option value="">Choose a subject</option>
+                        <option value="feedback">Feedback</option>
+                        <option value="question">Question</option>
+                        <option value="support">Support</option>
+                        <option value="other">Other</option>
+                    </select>
+
+                    <!-- Preferred contact method -->
+                    <fieldset>
+                        <legend>Preferred contact method (required)</legend>
+
+                        <label for="contact-email">
+                            <input
+                                type="radio"
+                                id="contact-email"
+                                name="contactmethod"
+                                value="email"
+                                required>
+                            Email
+                        </label>
+
+                        <label for="contact-phone">
+                            <input
+                                type="radio"
+                                id="contact-phone"
+                                name="contactmethod"
+                                value="phone"
+                                required>
+                            Phone
+                        </label>
+                    </fieldset>
+
+                    <!-- Message -->
+                    <label for="message">
+                        Message (required, 20–1,000 characters)
+                    </label>
+
+                    <textarea
+                        id="message"
+                        name="message"
+                        rows="6"
+                        required
+                        minlength="20"
+                        maxlength="1000"></textarea>
+
+                    <!-- Submit -->
+                    <button type="submit">Send message</button>
+
+                </form>
+
+                <!-- Thank-you message -->
+                <p id="form-status" role="status"></p>
+
+                <p>
+                    <a href="contacts.html" class="button">
+                        View Submissions
+                    </a>
+                </p>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Centria Edu</p>
+            <p>Modified by: Dikshya Khanal</p>
+        </div>
+    </footer>
+
+</body>
+</html>
