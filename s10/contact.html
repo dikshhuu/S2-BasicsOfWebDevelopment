@@ -3,7 +3,7 @@
     Centria Edu - Basics of Web Development
     Original author: Ville Heikkiniemi
     Modified by: Dikshya Khanal
-    Last modified: 2026-11-29
+    Last modified: 2026-12-06
 -->
 
 <!DOCTYPE html>
@@ -17,7 +17,6 @@
     <link rel="icon" href="../favicon.ico">
     <link rel="stylesheet" href="../style.css">
 
-    <!-- Connect JavaScript -->
     <script src="script.js" defer></script>
 
     <title>Centria Edu | Contact Us</title>
@@ -32,11 +31,12 @@
                     centria <span>edu</span>
                 </div>
 
-               <ul>
-    <li><a href="index.html">Home</a></li>
-    <li><a href="gallery.html">Gallery</a></li>
-    <li><a href="contact.html" aria-current="page">Contact</a></li>
-</ul>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="contact.html" aria-current="page">Contact</a></li>
+                    <li><a href="contacts.html">Submissions</a></li>
+                </ul>
             </nav>
         </div>
     </header>
@@ -73,6 +73,12 @@
                 </p>
 
                 <form class="card" id="entry-form">
+
+                    <!-- Hidden source field for S10 -->
+                    <input
+                        type="hidden"
+                        name="source"
+                        value="s10-contact-form">
 
                     <!-- Name -->
                     <label for="name">Name (required)</label>
@@ -163,35 +169,29 @@
                         maxlength="1000"></textarea>
 
                     <!-- Submit -->
-                    <button type="submit">Add row</button>
+                    <button type="submit">Send message</button>
+
+                    <!-- Thank-you message -->
+                    <p
+                        id="form-status"
+                        role="status"
+                        aria-live="polite">
+                    </p>
 
                 </form>
 
-                <!-- Table -->
-                <h2>Submitted Entries</h2>
+                <!-- Link to submission history -->
+                <div class="card">
+                    <h2>Submission History</h2>
 
-                <table>
-                    <thead>
-                        <tr>
-                            <th scope="col" data-field="name">Name</th>
-                            <th scope="col" data-field="email">Email</th>
-                            <th scope="col" data-field="telephone">Telephone</th>
-                            <th scope="col" data-field="subject">Subject</th>
-                            <th scope="col" data-field="contactmethod">
-                                Preferred contact method
-                            </th>
-                            <th scope="col" data-field="message">Message</th>
-                        </tr>
-                    </thead>
+                    <p>
+                        Want to see your previous submissions?
+                    </p>
 
-                    <tbody id="table-rows">
-                    </tbody>
-                </table>
-
-                <!-- Clear table -->
-                <button type="button" id="clear-table">
-                    Clear Table
-                </button>
+                    <a href="contacts.html">
+                        View submitted entries →
+                    </a>
+                </div>
 
             </div>
         </section>
