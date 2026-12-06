@@ -1,4 +1,4 @@
-const storageKey = 's10-and-a7';
+const storageKey = 'a7-registrations';
 const form = document.querySelector('#entry-form');
 const tableRows = document.querySelector('#table-rows');
 
