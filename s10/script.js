@@ -1,140 +1,51 @@
 
-// S10: Contact form and submission history
-
-const storageKey = 's10-contact-submissions';
-
 const form = document.querySelector('#entry-form');
 const tableRows = document.querySelector('#table-rows');
 
-// Load saved submissions
-function loadSubmissions() {
-    return JSON.parse(localStorage.getItem(storageKey) ?? '[]');
-}
+// Load saved rows
+const savedRows = JSON.parse(localStorage.getItem('tableRows') || '[]');
 
+savedRows.forEach(data => addRow(data));
 
-// FORM PAGE
-if (form) {
+form.addEventListener('submit', function (event) {
+    event.preventDefault();
 
-    const formStatus = document.querySelector('#form-status');
+    const formData = new FormData(form);
+    const rowData = {};
 
-    // Hide the thank-you message when the user starts typing again
-    form.addEventListener('input', () => {
-        formStatus.textContent = '';
-    });
+    for (const [key, value] of formData.entries()) {
+        rowData[key] = value;
+    }
 
-    // Save a valid form submission
-    form.addEventListener('submit', (event) => {
+    addRow(rowData);
 
-        event.preventDefault();
+    // Save to localStorage
+    savedRows.push(rowData);
+    localStorage.setItem('tableRows', JSON.stringify(savedRows));
 
-        // Collect form data
-        const rowData = Object.fromEntries(new FormData(form));
+    form.reset();
+    form.querySelector('input').focus();
+});
 
-        // Add UTC timestamp
-        rowData.submittedAt = new Date().toISOString();
-
-        try {
-
-            // Load existing entries
-            const submissions = loadSubmissions();
-
-            // Add the new entry
-            submissions.push(rowData);
-
-            // Save entries in Local Storage
-            localStorage.setItem(
-                storageKey,
-                JSON.stringify(submissions)
-            );
-
-        } catch {
-
-            formStatus.textContent =
-                'Your message could not be saved in this browser!';
-
-            return;
-        }
-
-        // Reset the form
-        form.reset();
-
-        // Show thank-you message
-        formStatus.textContent =
-            'Thank you for your message!';
-
-    });
-}
-
-
-// SUBMISSIONS PAGE
-if (tableRows) {
+function addRow(data) {
+    const row = document.createElement('tr');
 
     const columns = tableRows.closest('table')
         .querySelectorAll('thead th[data-field]');
 
-    const clearButton = document.querySelector('#clear-table');
-    const tableStatus = document.querySelector('#table-status');
+    for (const column of columns) {
+        const fieldName = column.dataset.field;
 
-    // Display saved entries
-    function displaySubmissions() {
+        const cell = document.createElement('td');
+        cell.textContent = data[fieldName] || '';
 
-        tableRows.replaceChildren();
-
-        try {
-
-            const submissions = loadSubmissions();
-
-            for (const submission of submissions) {
-
-                const row = tableRows.insertRow();
-
-                for (const column of columns) {
-
-                    const cell = row.insertCell();
-
-                    // Match table column with saved data
-                    cell.textContent =
-                        submission[column.dataset.field] ?? '';
-
-                }
-            }
-
-            if (submissions.length === 0) {
-                tableStatus.textContent = 'No submissions yet.';
-            } else {
-                tableStatus.textContent = '';
-            }
-
-        } catch {
-
-            tableStatus.textContent =
-                'The saved submissions could not be loaded.';
-
-        }
+        row.appendChild(cell);
     }
 
-    // Load entries when the page opens
-    displaySubmissions();
-
-    // Clear saved entries
-    clearButton.addEventListener('click', () => {
-
-        try {
-
-            localStorage.removeItem(storageKey);
-
-            // Empty the table
-            tableRows.replaceChildren();
-
-            tableStatus.textContent = 'All submissions cleared.';
-
-        } catch {
-
-            tableStatus.textContent =
-                'The saved submissions could not be cleared.';
-
-        }
-
-    });
-
+    tableRows.appendChild(row);
 }
+
+document.querySelector('#clear-table').addEventListener('click', () => {
+    localStorage.removeItem('tableRows');
+    tableRows.innerHTML = '';
+});
