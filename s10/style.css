@@ -413,3 +413,97 @@ form.card fieldset label {
         overflow-x: auto;
     }
 }
+
+/* =================================
+   S10: Contact Form Status
+================================= */
+
+#form-status {
+    margin-top: 15px;
+    color: #24733c;
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+/* =================================
+   S10: Submission Table
+================================= */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 25px;
+    padding: 1rem;
+}
+
+.table-container table {
+    width: 100%;
+    min-width: 1100px;
+    border-collapse: collapse;
+}
+
+.table-container th,
+.table-container td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+}
+
+.table-container th {
+    background-color: var(--primary);
+    color: var(--light);
+}
+
+.table-container tr:nth-child(even) {
+    background-color: #f7f7f7;
+}
+
+/* Table status message */
+
+#table-status {
+    margin-top: 15px;
+    color: var(--green);
+    font-weight: bold;
+}
+
+/* =================================
+   S10: Clear Table Button
+================================= */
+
+#clear-table {
+    margin-top: 20px;
+    padding: 12px 20px;
+    background-color: var(--dark);
+    color: var(--light);
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+#clear-table:hover {
+    background-color: var(--primary);
+}
+
+/* =================================
+   S10: Responsive Table
+================================= */
+
+@media (max-width: 700px) {
+
+    .table-container {
+        overflow-x: auto;
+    }
+
+    .table-container table {
+        min-width: 1100px;
+    }
+
+    .topics .container {
+        overflow-x: visible;
+    }
+}
+
